@@ -1,0 +1,5 @@
+{
+  "PHercParis4": {"scan":"20260411134726","segment":"20231016151002","pitch":"2.4","volume":"20260411134726-2.400um-0.2m-78keV-masked.zarr","role":"development"},
+  "PHerc0841": {"scan":"20260319124803","segment":"20260220213127-w00","pitch":"2.403","volume":"20260319124803-2.403um-0.2m-77keV-masked.zarr","role":"development"},
+  "PHerc0009B": {"scan":"20250820154339","segment":"20250919125754-auto_grown_20250919055754487_inp_hr","pitch":"2.401","volume":"20250820154339-2.401um-0.3m-77keV-masked.zarr","role":"held_out_scroll"}
+}
