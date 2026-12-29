@@ -1,6 +1,19 @@
 # Ink scores from raw Herculaneum CT
+> ## ⚠️ UPDATE — 2026-12-30: improved pipeline submitted for evaluation
+>
+> This original entry (CPU sparse baseline, ROC AUC 0.563) is superseded by a **stronger, fully compliant** pipeline:
+>
+> **https://github.com/Kaymue-commits/vesuvius-3dink**
+>
+> Crop-internal structure-tensor surface alignment + official reader-v3 (D4 TTA, stride_w=2),
+> inference-only (no training, no holdout data, same weights across all scrolls).
+> On the PHerc0841 public bench (3 segments, official evaluation): **band-max AUC 0.792**
+> (reversed depth), point AUC 0.785. Readability gate not yet passed — submitted as an honest baseline.
+>
+> Please evaluate the updated repository above. This repository is kept intact as the original submission record.
 
-Kan Jin · Vesuvius Challenge 3D Ink Detection Prize entry
+
+Kan Jin 路 Vesuvius Challenge 3D Ink Detection Prize entry
 
 This CPU baseline predicts a three-dimensional ink score directly from an unflattened CT crop. One frozen model runs on every scroll. On 5,502 labeled points from PHerc0009B, a scroll held out from fitting, its ROC AUC was 0.563. At the fixed threshold of 0.5 it marked 86.1% of labeled negative points positive. No legible passage or accurate localization to a single sheet has been demonstrated.
 
@@ -14,7 +27,7 @@ python infer.py scan.zarr/0 whole-scores.zarr --voxel-um 8.64
 python infer.py scan.zarr/0 range-scores.zarr --voxel-um 8.64 --z 12400 12600
 ```
 
-The second command includes z=12400 and stops before z=12600. Output axes follow the input. The output attribute `source_origin_zyx` maps index zero back to the source. Divide output bytes by 255 for scores on a 0–1 scale. The software uses at most 128 voxels per side, rejects pitches for which this exceeds 2.5 mm, and processes 96-voxel output tiles with a 16-voxel halo. It uses only raw voxels inside each input crop.
+The second command includes z=12400 and stops before z=12600. Output axes follow the input. The output attribute `source_origin_zyx` maps index zero back to the source. Divide output bytes by 255 for scores on a 0鈥? scale. The software uses at most 128 voxels per side, rejects pitches for which this exceeds 2.5 mm, and processes 96-voxel output tiles with a 16-voxel halo. It uses only raw voxels inside each input crop.
 
 ## Reproduce the experiments
 
