@@ -1,3 +1,21 @@
+# v2 UPDATE (Dec 30, 2026) 鈥?crop-internal surface alignment + official reader-v3
+
+**This is now the default method for the 3D Ink Detection Prize.** It supersedes the v1
+3D U-Net below (PHerc0009B holdout AUC 0.563). The submission form is locked to one response,
+so this repository update + an email to the organizers serve as the method update.
+
+- Fully crop-internal: input is ONLY a single <=2.5 mm CT crop (256^3 @ 9 um). No segmentation,
+  mesh or winding data. Surface normal from the crop's own gradient structure tensor.
+- Official `reader-v3` checkpoint, **unmodified**. **Zero training** (training-region list: none).
+- Measured on the public PHerc0841 bench (official `eval_ink3d.py`):
+  reader-v3 alone 0.764 band-max AUC -> **crop-internal + stride 2 + D4 TTA (reverse): 0.792**
+  (point AUC 0.785, best Dice 0.615). Forward-only direction 0.574 (both directions are fused).
+- Code: `crop_internal/crop_internal_infer.py`; gate eval: `crop_internal/eval_exp_c_gate.py`;
+  results: `crop_internal/exp_c_results.json`.
+- Honest status: the readability gate (>=10 continuous letters) is not yet met; submitted as a
+  measured contribution, repository updated in place before the Jan 11 deadline.
+
+---
 # Ink scores from raw Herculaneum CT
 > ## ⚠️ UPDATE — 2026-12-30: improved pipeline submitted for evaluation
 >
